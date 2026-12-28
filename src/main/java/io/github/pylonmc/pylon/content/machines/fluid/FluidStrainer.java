@@ -107,17 +107,22 @@ public class FluidStrainer extends RebarBlock implements
 
     @Override
     public double fluidAmountRequested(@NotNull RebarFluid fluid) {
-        if (getCurrentRecipe() == null) {
-            if (StrainingRecipe.getRecipeForFluid(fluid) == null) {
-                return 0.0;
-            } else {
-                return buffer - fluidAmount;
-            }
+        StrainingRecipe recipe = getCurrentRecipe();
+        if (recipe == null) {
+            recipe = StrainingRecipe.getRecipeForFluid(fluid);
+        } else if (!recipe.input().matchesIgnoringAmount(fluid)) {
+            return 0.0;
         }
-        if (getCurrentRecipe().input().matchesIgnoringAmount(fluid)) {
-            return buffer - fluidAmount;
+        // without space for the item it would be lost, and another output fluid must not mix with what is left
+        if (recipe == null
+                || !inventory.canHold(List.of(recipe.outputItem()))
+                || (fluidType != null && !fluidType.equals(recipe.outputFluid()))
+        ) {
+            return 0.0;
         }
-        return 0;
+        // never more than this recipe needs, because the rest would not count for the next one
+        double needed = isProcessingRecipe() ? getRecipeTicksRemaining() : recipe.input().getAmount();
+        return Math.min(buffer - fluidAmount, needed);
     }
 
     @Override
