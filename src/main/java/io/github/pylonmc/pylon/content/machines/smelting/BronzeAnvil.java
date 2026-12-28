@@ -140,9 +140,10 @@ public final class BronzeAnvil extends RebarBlock implements
                 return;
             }
 
-            itemDisplay.setItemStack(itemInHand.asOne());
+            ItemStack placed = itemInHand.asOne();
+            itemDisplay.setItemStack(placed);
             itemInHand.subtract();
-            if (RebarItem.fromStack(itemInHand, IronBloom.class) instanceof IronBloom bloom) {
+            if (RebarItem.fromStack(placed, IronBloom.class) instanceof IronBloom bloom) {
                 transformForWorking(bloom.getWorking(), false);
                 bloom.setDisplayGlowOn(itemDisplay);
             }
