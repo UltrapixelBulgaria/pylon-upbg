@@ -1,6 +1,7 @@
 package io.github.pylonmc.pylon.content.machines.hydraulics;
 
 import io.github.pylonmc.pylon.event.MachineChangeBlockEvent;
+import io.github.pylonmc.rebar.content.fluid.FluidPipe;
 import com.destroystokyo.paper.ParticleBuilder;
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.util.PylonUtils;
@@ -149,6 +150,10 @@ public class HydraulicBreaker extends RebarBlock implements
                 || event.useInteractedBlock() == Event.Result.DENY
         ) {
             return;
+        }
+
+        if (RebarItem.isRebarItem(event.getItem(), FluidPipe.class)) {
+            return; // let the pipe connect to the fluid ports
         }
 
         if (priority == EventPriority.NORMAL) {

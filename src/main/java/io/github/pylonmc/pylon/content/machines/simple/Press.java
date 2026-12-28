@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon.content.machines.simple;
 
+import io.github.pylonmc.rebar.content.fluid.FluidPipe;
 import io.github.pylonmc.pylon.Pylon;
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonKeys;
@@ -118,6 +119,10 @@ public class Press extends RebarBlock implements
         if (!event.getAction().isRightClick() || event.getHand() != EquipmentSlot.HAND || event.getPlayer().isSneaking()
                 || event.useInteractedBlock() == Event.Result.DENY) {
             return;
+        }
+
+        if (RebarItem.isRebarItem(event.getItem(), FluidPipe.class)) {
+            return; // let the pipe connect to the fluid ports
         }
 
         if (priority == EventPriority.NORMAL) {
