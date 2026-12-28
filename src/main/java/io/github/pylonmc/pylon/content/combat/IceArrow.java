@@ -56,6 +56,7 @@ public class IceArrow extends RebarItem implements ArrowRebarItemHandler {
             if (Bukkit.getCurrentTick() - startTick > freezeDuration) {
                 applyTo.setFreezeTicks(0);
                 this.cancel();
+                return;
             }
             // This is the only thing I could find that works to apply this effect, it's not the greatest but too bad.
             applyTo.setFreezeTicks(Math.round((Bukkit.getCurrentTick() - startTick) * freezeSpeed) + applyTo.getMaxFreezeTicks());
