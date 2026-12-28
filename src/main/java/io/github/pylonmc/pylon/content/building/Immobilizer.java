@@ -108,6 +108,7 @@ public class Immobilizer extends RebarBlock implements PistonRebarBlockHandler, 
         for (Map.Entry<BlockPosition, Set<UUID>> entry: FROZEN_PLAYERS.entrySet()) {
             Immobilizer immobilizer = BlockStorage.getAs(Immobilizer.class, entry.getKey());
             if (immobilizer == null) {
+                entry.getValue().clear(); // the chunk was unloaded, so nobody would let these players go
                 continue;
             }
 
