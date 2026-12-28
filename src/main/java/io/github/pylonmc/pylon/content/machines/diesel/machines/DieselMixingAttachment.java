@@ -153,7 +153,10 @@ public class DieselMixingAttachment extends RebarBlock implements
         }
 
         MixingPot mixingPot = BlockStorage.getAs(MixingPot.class, getBlock().getRelative(BlockFace.DOWN, 2));
-        if (mixingPot == null || !mixingPot.tryDoRecipe()) {
+        if (mixingPot == null
+                || fluidAmount(PylonFluids.BIODIESEL) < dieselPerCraft
+                || !mixingPot.tryDoRecipe()
+        ) {
             return;
         }
 
