@@ -136,6 +136,9 @@ public class ElectricMixer extends RebarBlock implements
         super(block, pdc);
 
         inputFluid = pdc.get(INPUT_FLUID_KEY, RebarSerializers.FLUID_WITH_AMOUNT);
+        if (inputFluid != null && inputFluid.amount() <= RebarUtils.FLUID_EPSILON) {
+            inputFluid = null;
+        }
         outputFluid = pdc.get(OUTPUT_FLUID_KEY, RebarSerializers.FLUID_WITH_AMOUNT);
     }
 
@@ -234,6 +237,9 @@ public class ElectricMixer extends RebarBlock implements
             }
         }
         inputFluid = inputFluid.subtractAmount(recipe.inputFluid().getAmount());
+        if (inputFluid.amount() <= RebarUtils.FLUID_EPSILON) {
+            inputFluid = null; // otherwise the mixer never accepts another fluid
+        }
 
         return true;
     }
