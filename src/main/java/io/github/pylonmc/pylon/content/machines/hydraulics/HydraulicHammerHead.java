@@ -44,6 +44,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import xyz.xenondevs.invui.gui.Gui;
 import xyz.xenondevs.invui.inventory.VirtualInventory;
+import xyz.xenondevs.invui.inventory.event.UpdateReason;
 
 import java.util.List;
 import java.util.Map;
@@ -168,6 +169,7 @@ public class HydraulicHammerHead extends RebarBlock implements
         if (!hammer.tryDoRecipe(baseBlock, null, null)) {
             return;
         }
+        hammerInventory.setItem(UpdateReason.SUPPRESSED, 0, hammer.getStack()); // the inventory gave us a copy, so save the wear
 
         PylonUtils.animate(getHammerHead(), goDownTimeTicks, getHeadTransformation(-0.5));
         PylonUtils.animate(getHammerTip(), goDownTimeTicks, getTipTransformation(-1.5));
