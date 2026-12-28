@@ -135,7 +135,7 @@ public class ManualHydraulicPurifier extends RebarBlock implements
 
         Bukkit.getScheduler().runTaskLater(Pylon.getInstance(), () -> {
             removeFluid(PylonFluids.DIRTY_HYDRAULIC_FLUID, hydraulicFluidPerCycle);
-            addFluid(PylonFluids.HYDRAULIC_FLUID, hydraulicFluidPerCycle);
+            addFluid(PylonFluids.HYDRAULIC_FLUID, hydraulicFluidPerCycle * purificationEfficiency);
             isProcessing = false;
         }, cycleDuration);
     }
