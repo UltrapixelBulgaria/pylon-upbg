@@ -142,7 +142,8 @@ public class DieselBreaker extends GenericBreaker implements
                 .count(0)
                 .speed(0.05)
                 .spawn();
-        if (!drilling.getType().isItem()) return;
+        // Air counts as an item, but the particle needs a real one: the block has just been broken
+        if (drilling.getType().isAir() || !drilling.getType().isItem()) return;
         new ParticleBuilder(Particle.ITEM)
                 .count(5)
                 .speed(0.05)
