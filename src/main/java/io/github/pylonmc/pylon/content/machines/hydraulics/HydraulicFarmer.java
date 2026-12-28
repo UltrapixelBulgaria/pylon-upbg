@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon.content.machines.hydraulics;
 
+import io.github.pylonmc.pylon.event.MachineChangeBlockEvent;
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.util.PylonUtils;
 import io.github.pylonmc.rebar.block.RebarBlock;
@@ -128,6 +129,10 @@ public class HydraulicFarmer extends RebarBlock implements
             Material cropType = cropBlock.getType();
 
             if (!CROPS_TO_BREAK.contains(cropType)) continue;
+            if (cropBlock.getType() != Material.SUGAR_CANE && cropBlock.getBlockData() instanceof Ageable crop
+                    && crop.getAge() < crop.getMaximumAge()) continue;
+            // Let other plugins protect crops, e.g. in a neighbour's claim
+            if (!MachineChangeBlockEvent.allowed(cropBlock, getBlock())) continue;
 
             if (cropBlock.getType() != Material.SUGAR_CANE && cropBlock.getBlockData() instanceof Ageable ageable) {
                 if (ageable.getAge() == ageable.getMaximumAge()) {
@@ -178,6 +183,10 @@ public class HydraulicFarmer extends RebarBlock implements
 
             ItemStack planted = tileToCrop.get(type);
             if (planted == null) {
+                continue;
+            }
+
+            if (!MachineChangeBlockEvent.allowed(cropBlock, getBlock())) {
                 continue;
             }
 

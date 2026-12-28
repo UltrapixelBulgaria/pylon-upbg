@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon.content.machines.generic;
 
+import io.github.pylonmc.pylon.event.MachineChangeBlockEvent;
 import io.github.pylonmc.pylon.util.PylonUtils;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
@@ -181,11 +182,18 @@ public abstract class GenericQuarry extends RebarBlock implements
         List<ItemStack> drops = block.getDrops().stream().toList();
         if (tool == null
                 || !PylonUtils.shouldBreakBlockUsingTool(block, tool)
-                || !new BlockBreakBlockEvent(block, getBlock(), drops).callEvent()
                 || !outputInventory.canHold(drops)
         ) {
             return;
         }
+
+        if (!MachineChangeBlockEvent.allowed(block, getBlock())) {
+            // Protected block (e.g. in a claim): go on with the next one instead of stopping forever
+            index++;
+            updateQuarry();
+            return;
+        }
+        new BlockBreakBlockEvent(block, getBlock(), drops).callEvent();
 
         for (ItemStack drop : drops) {
             outputInventory.addItem(new MachineUpdateReason(), drop);

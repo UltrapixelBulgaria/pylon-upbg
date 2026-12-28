@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon.content.machines.fluid;
 
+import io.github.pylonmc.pylon.event.MachineChangeBlockEvent;
 import com.google.common.base.Preconditions;
 import io.github.pylonmc.pylon.util.PylonUtils;
 import io.github.pylonmc.rebar.block.RebarBlock;
@@ -97,6 +98,7 @@ public class FluidDrainer extends RebarBlock
                 && levelled.getLevel() == 0 // 0 = source block (for some reason)
                 && levelled.getMaterial() == material
                 && drainBlock.getWorld().getWorldBorder().isInside(drainBlock.getLocation())
+                && MachineChangeBlockEvent.allowed(drainBlock, getBlock())
         ) {
             BlockBreakBlockEvent event = new BlockBreakBlockEvent(drainBlock, getBlock(), new ArrayList<>());
             if (event.callEvent()) {

@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon.content.machines.hydraulics;
 
+import io.github.pylonmc.pylon.event.MachineChangeBlockEvent;
 import com.destroystokyo.paper.ParticleBuilder;
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.util.PylonUtils;
@@ -227,6 +228,7 @@ public class HydraulicBreaker extends RebarBlock implements
         ItemStack tool = toolInventory.getItem(0);
         if (tool == null
                 || !PylonUtils.shouldBreakBlockUsingTool(toDrill, tool)
+                || !MachineChangeBlockEvent.allowed(toDrill, getBlock())
                 || !new BlockBreakBlockEvent(toDrill, getBlock(), new ArrayList<>()).callEvent()
         ) {
             return;

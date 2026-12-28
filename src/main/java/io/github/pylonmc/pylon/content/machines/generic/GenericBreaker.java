@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon.content.machines.generic;
 
+import io.github.pylonmc.pylon.event.MachineChangeBlockEvent;
 import io.github.pylonmc.pylon.util.PylonUtils;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
@@ -102,6 +103,7 @@ public abstract class GenericBreaker extends RebarBlock implements
         if (tool == null
                 || !PylonUtils.shouldBreakBlockUsingTool(toDrill, tool)
                 || !outputInventory.canHold(drops)
+                || !MachineChangeBlockEvent.allowed(toDrill, getBlock())
                 || !new BlockBreakBlockEvent(toDrill, getBlock(), new ArrayList<>()).callEvent()
         ) {
             return;
