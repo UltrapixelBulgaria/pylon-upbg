@@ -67,9 +67,10 @@ public class Kiln extends RebarBlock implements
     public static final NamespacedKey FUEL_TICKS_REMAINING_KEY = pylonKey("fuel_ticks_remaining");
 
     private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
-            .setOrigin(0, 0, 1)
+            // Added before the origin is set: Rebar rejects 0, 0, 0 even when the origin moves it elsewhere
+            .add(0, 0, 1, Material.MUD_BRICKS)
 
-            .add(0, 0, 0, Material.MUD_BRICKS)
+            .setOrigin(0, 0, 1)
 
             .enableSymmetryX()
             .enableSymmetryZ()
