@@ -150,6 +150,7 @@ public final class SmelteryController extends SmelteryComponent
         for (SmelteryComponent component : components) {
             component.setController(null);
         }
+        removePixels();
     }
 
     // <editor-fold desc="GUI" defaultstate="collapsed">
