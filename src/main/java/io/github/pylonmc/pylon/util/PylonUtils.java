@@ -252,7 +252,7 @@ public class PylonUtils {
                 event.setUseItemInHand(Event.Result.DENY);
             } else {
                 tank.setFluidType(PylonFluids.WATER);
-                tank.setFluid(333.333);
+                tank.addFluid(333.333);
                 newItemStack = ItemStack.of(Material.GLASS_BOTTLE);
             }
             triggered = true;
