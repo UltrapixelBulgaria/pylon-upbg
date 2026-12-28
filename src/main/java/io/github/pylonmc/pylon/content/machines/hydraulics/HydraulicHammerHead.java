@@ -162,7 +162,9 @@ public class HydraulicHammerHead extends RebarBlock implements
             return;
         }
 
-        if (fluidAmount(PylonFluids.HYDRAULIC_FLUID) < hydraulicFluidPerCraft) {
+        if (fluidAmount(PylonFluids.HYDRAULIC_FLUID) < hydraulicFluidPerCraft
+                || fluidSpaceRemaining(PylonFluids.DIRTY_HYDRAULIC_FLUID) < hydraulicFluidPerCraft
+        ) {
             return;
         }
 
