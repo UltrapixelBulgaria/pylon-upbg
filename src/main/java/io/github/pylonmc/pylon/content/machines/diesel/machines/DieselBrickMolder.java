@@ -141,11 +141,13 @@ public class DieselBrickMolder extends GenericBrickMolder implements FluidBuffer
                 .count(0)
                 .speed(0.05)
                 .spawn();
+        ItemStack particleItem = getHeldEntityOrThrow(ItemDisplay.class, "item").getItemStack();
+        if (particleItem.isEmpty()) return; // the recipe has just finished
         new ParticleBuilder(Particle.ITEM)
                 .count(5)
                 .speed(0.05)
                 .location(getBlock().getLocation().toCenterLocation().add(0, 0.75, 0))
-                .data(getHeldEntityOrThrow(ItemDisplay.class, "item").getItemStack())
+                .data(particleItem)
                 .spawn();
     }
 
