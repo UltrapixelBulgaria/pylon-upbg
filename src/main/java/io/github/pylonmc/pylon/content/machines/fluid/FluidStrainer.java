@@ -90,7 +90,7 @@ public class FluidStrainer extends RebarBlock implements
     public FluidStrainer(@NotNull Block block, @NotNull PersistentDataContainer pdc) {
         super(block, pdc);
 
-        fluidType = null;
+        fluidType = pdc.get(FLUID_TYPE_KEY, RebarSerializers.REBAR_FLUID); // without it a full strainer never empties again
         fluidAmount = pdc.get(FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE);
     }
 
