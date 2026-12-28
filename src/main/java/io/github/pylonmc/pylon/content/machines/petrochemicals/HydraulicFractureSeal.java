@@ -75,7 +75,7 @@ public class HydraulicFractureSeal extends RebarBlock implements VirtualInventor
             ) {
                 BlockStorage.breakBlock(this);
 
-                getBlock().getWorld().createExplosion(getBlock().getLocation(), explosionPower);
+                getBlock().getWorld().createExplosion(getBlock().getLocation(), explosionPower, false, false); // breaks no blocks, so claims are safe
 
                 new ParticleBuilder(Particle.CAMPFIRE_SIGNAL_SMOKE)
                         .count(200)

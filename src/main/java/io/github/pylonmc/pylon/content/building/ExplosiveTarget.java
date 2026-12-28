@@ -1,5 +1,7 @@
 package io.github.pylonmc.pylon.content.building;
 
+import io.github.pylonmc.rebar.block.context.BlockBreakContext;
+import io.github.pylonmc.rebar.block.interfaces.BlockBreakRebarBlockHandler;
 import io.github.pylonmc.pylon.Pylon;
 import io.github.pylonmc.rebar.block.BlockStorage;
 import io.github.pylonmc.rebar.block.RebarBlock;
@@ -21,7 +23,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 
-public class ExplosiveTarget extends RebarBlock implements TargetRebarBlockHandler {
+public class ExplosiveTarget extends RebarBlock implements TargetRebarBlockHandler, BlockBreakRebarBlockHandler {
 
     public static class Item extends RebarItem {
         private final Double explosivePower = getSettingOrThrow("explosive-power", ConfigAdapter.DOUBLE);
@@ -38,6 +40,8 @@ public class ExplosiveTarget extends RebarBlock implements TargetRebarBlockHandl
 
     public final double explosivePower = getSettingOrThrow("explosive-power", ConfigAdapter.DOUBLE);
     public final boolean createsFire = getSettingOrThrow("creates-fire", ConfigAdapter.BOOLEAN);
+
+    private boolean exploding = false;
 
     @SuppressWarnings("unused")
     public ExplosiveTarget(Block block, BlockCreateContext context) {
@@ -56,11 +60,22 @@ public class ExplosiveTarget extends RebarBlock implements TargetRebarBlockHandl
         }
 
         Bukkit.getScheduler().runTask(Pylon.getInstance(), () -> {
-            if (!getBlock().getWorld().createExplosion(getBlock().getLocation(), (float) explosivePower, createsFire)) {
+            // With the projectile as the source, claim plugins know who caused the explosion
+            exploding = true;
+            boolean exploded = getBlock().getWorld().createExplosion(event.getEntity(), getBlock().getLocation(), (float) explosivePower, createsFire, true);
+            exploding = false;
+            if (!exploded) {
                 return;
             }
 
             BlockStorage.breakBlock(getBlock());
         });
+    }
+
+    @Override
+    public void onBlockBreak(@NotNull List<ItemStack> drops, @NotNull BlockBreakContext context) {
+        if (exploding) {
+            drops.clear(); // its own explosion uses the target up
+        }
     }
 }
