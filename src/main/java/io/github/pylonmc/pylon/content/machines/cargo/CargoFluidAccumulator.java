@@ -300,13 +300,14 @@ public class CargoFluidAccumulator extends RebarBlock implements
             }
         }
 
-        if (inputTotal >= itemThreshold) {
-            getLogisticGroupOrThrow("input").setFilter(_ -> false);
-        }
-
         if (outputTotal == 0 && getFluidAmount() < RebarUtils.FLUID_EPSILON) {
             getLogisticGroupOrThrow("input").setFilter(null);
             allowFluidInputs = true;
+        }
+
+        // After the reset above, or an empty accumulator goes on taking items while it waits for fluid
+        if (inputTotal >= itemThreshold) {
+            getLogisticGroupOrThrow("input").setFilter(_ -> false);
         }
 
         if (inputTotal >= itemThreshold && getFluidAmount() >= (fluidThreshold - RebarUtils.FLUID_EPSILON)) {
