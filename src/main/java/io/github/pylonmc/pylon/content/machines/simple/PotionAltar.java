@@ -479,6 +479,7 @@ public class PotionAltar extends RebarBlock
                     .spawn();
         }
 
+        altarProgress = null; // a cancelled ritual must not go on
         playSound(CANCEL_SOUND);
     }
 
