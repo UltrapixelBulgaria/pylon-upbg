@@ -65,7 +65,7 @@ public class EnchantingTalisman extends Talisman {
             boolean triggered = false;
             for (Map.Entry<Enchantment, Integer> enchant : event.getEnchantsToAdd().entrySet()) {
                 if (enchant.getValue() >= enchant.getKey().getMaxLevel() || Math.random() > bonusLevelChance) {
-                    return;
+                    continue;
                 }
 
                 enchant.setValue(enchant.getValue() + 1);
