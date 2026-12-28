@@ -76,6 +76,7 @@ public class WateringCan extends RebarItem implements
                 BlockData blockData = block.getBlockData();
                 while (blockData.getMaterial().isAir() && remainingYSteps > 0) {
                     block = block.getRelative(BlockFace.DOWN);
+                    blockData = block.getBlockData();
                     remainingYSteps--;
                 }
 
