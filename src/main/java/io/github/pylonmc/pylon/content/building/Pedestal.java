@@ -183,9 +183,10 @@ public class Pedestal extends RebarBlock implements
 
     @Override
     public void onBlockBreak(@NotNull List<ItemStack> drops, @NotNull BlockBreakContext context) {
-        ItemStack item = getItemDisplay().getItemStack();
-        if (!item.getType().isAir()) {
-            drops.add(item);
+        // The display can be missing if another plugin removed it; the pedestal must still be breakable
+        ItemDisplay display = getHeldEntity(ItemDisplay.class, "item");
+        if (display != null && !display.getItemStack().getType().isAir()) {
+            drops.add(display.getItemStack());
         }
         if (locked) {
             cancelUsingAltar();

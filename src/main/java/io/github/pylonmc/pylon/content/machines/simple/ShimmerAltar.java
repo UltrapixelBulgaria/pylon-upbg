@@ -261,8 +261,10 @@ public class ShimmerAltar extends RebarBlock
 
     @Override
     public void onBlockBreak(@NotNull List<ItemStack> drops, @NotNull BlockBreakContext context) {
-        if (!getItemDisplay().getItemStack().getType().isAir()) {
-            drops.add(getItemDisplay().getItemStack());
+        // The display can be missing if another plugin removed it; the altar must still be breakable
+        ItemDisplay display = getHeldEntity(ItemDisplay.class, "item");
+        if (display != null && !display.getItemStack().getType().isAir()) {
+            drops.add(display.getItemStack());
         }
 
         unlockPedestals();
