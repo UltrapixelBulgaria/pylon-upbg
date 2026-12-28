@@ -228,11 +228,7 @@ public class Kiln extends RebarBlock implements
         if (recipe != null) {
             boolean canHoldOutputItem = getMultiblockComponentOrThrow(ItemOutputHatch.class, "item_output")
                     .inventory.canHold(recipe.outputItem());
-            FluidOutputHatch fluidOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output");
-            boolean canHoldOutputFluid = recipe.outputFluid() == null
-                    || fluidOutputHatch.getFluidType() == null
-                    || recipe.outputFluid().equals(fluidOutputHatch.getFluidType()) && fluidOutputHatch.canSetFluid(fluidOutputHatch.getFluidAmount() + recipe.outputFluidAmount());
-            if (canHoldOutputItem && canHoldOutputFluid && temperature > recipe.temperature()) {
+            if (canHoldOutputItem && canHoldOutputFluid(recipe) && temperature > recipe.temperature()) {
                 progressRecipe(getTickInterval());
             }
         }
@@ -259,6 +255,18 @@ public class Kiln extends RebarBlock implements
         RebarUtils.unsafeSubtract(fuelInventory, 0, 1);
     }
 
+    // An emptied hatch keeps its old fluid type, and a hatch without a casing has no capacity
+    private boolean canHoldOutputFluid(@NonNull KilnRecipe recipe) {
+        if (recipe.outputFluid() == null || recipe.outputFluidAmount() == null) {
+            return true;
+        }
+        FluidOutputHatch hatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output");
+        boolean sameOrEmpty = hatch.getFluidType() == null
+                || hatch.getFluidAmount() < 1.0e-6
+                || hatch.getFluidType().equals(recipe.outputFluid());
+        return sameOrEmpty && hatch.canSetFluid(hatch.getFluidAmount() + recipe.outputFluidAmount());
+    }
+
     public boolean tryStartRecipe(@NonNull KilnRecipe recipe) {
         if (temperature < recipe.temperature()) {
             return false;
@@ -272,14 +280,8 @@ public class Kiln extends RebarBlock implements
             }
         }
 
-        if (recipe.outputFluid() != null && recipe.outputFluidAmount() != null) {
-            FluidOutputHatch fluidOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output");
-            boolean canHoldFluidOutput = fluidOutputHatch.getFluidType() == null
-                    || fluidOutputHatch.getFluidAmount() < 1.0e-6
-                    || fluidOutputHatch.getFluidType().equals(recipe.outputFluid()) && fluidOutputHatch.getFluidSpaceRemaining() > recipe.outputFluidAmount();
-            if (!canHoldFluidOutput) {
-                return false;
-            }
+        if (!canHoldOutputFluid(recipe)) {
+            return false;
         }
 
         ItemInputHatch itemInputHatch1 = getMultiblockComponentOrThrow(ItemInputHatch.class, "item_input_1");
