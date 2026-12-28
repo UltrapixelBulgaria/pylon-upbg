@@ -349,6 +349,14 @@ public class AssemblyTable extends RebarBlock implements
             return false;
         }
 
+        if (!outputInventory.canHold(recipe.results())) {
+            // Can't hold output. Checked before anything is used up
+            if (player != null) {
+                player.sendMessage(Component.translatable("pylon.message.assembly_table.full"));
+            }
+            return false;
+        }
+
         // Remove input items if recipe has not been started yet
         if (!isRecipeStarted()) {
             for (ItemChoice item : recipe.inputs()) {
@@ -363,7 +371,7 @@ public class AssemblyTable extends RebarBlock implements
         }
 
         setRemainingClicks(remainingClicks - 1);
-        if (remainingClicks != 0) {
+        if (remainingClicks > 0) { // can be below 0 in a table that got stuck before the output was checked first
             // Step not finished
             return true;
         }
@@ -373,14 +381,6 @@ public class AssemblyTable extends RebarBlock implements
             setStep(stepIndex + 1);
             setRemainingClicks(recipe.steps().get(stepIndex).clicks());
             return true;
-        }
-
-        if (!outputInventory.canHold(recipe.results())) {
-            // Can't hold output
-            if (player != null) {
-                player.sendMessage(Component.translatable("pylon.message.assembly_table.full"));
-            }
-            return false;
         }
 
         for (ItemStack stack : recipe.results()) {
