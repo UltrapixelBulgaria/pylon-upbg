@@ -246,7 +246,8 @@ public class CargoExtractor extends CargoInteractor implements
 
     @Override
     public void tick() {
-        if (targetLogisticGroup == null) {
+        // If the target's chunk is unloaded, targetGroups still holds its old inventory, so wait for the real one
+        if (targetLogisticGroup == null || !isFormedAndFullyLoaded()) {
             return;
         }
 

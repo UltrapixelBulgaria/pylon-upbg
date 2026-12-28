@@ -150,6 +150,10 @@ public class CargoInserter extends CargoInteractor implements
 
     @Override
     public @NotNull Map<String, LogisticGroup> getLogisticGroups() {
+        // The logistic groups of an unloaded target belong to its old inventory, so wait for the real one
+        if (!getTargetBlock().getWorld().isChunkLoaded(getTargetBlock().getX() >> 4, getTargetBlock().getZ() >> 4)) {
+            return Map.of();
+        }
         return targetGroups;
     }
 
