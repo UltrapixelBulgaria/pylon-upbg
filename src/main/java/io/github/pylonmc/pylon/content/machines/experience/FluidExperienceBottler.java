@@ -48,12 +48,17 @@ public class FluidExperienceBottler extends RebarBlock implements
         NoJobRebarBlock,
         ProcessorRebarBlock {
 
-    public static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+    // A new one each time: add() changes the structure, so a shared one gave the diesel bottler the parts of the hydraulic one
+    private static MultiblockStructure baseStructure() {
+        return new MultiblockStructure()
             .add(0, -1, 0, Material.LAPIS_BLOCK)
             .add(-1, -1, 0, Material.POLISHED_DEEPSLATE_WALL)
             .add(1, -1, 0, Material.POLISHED_DEEPSLATE_WALL)
             .add("fluid_input", -2, -1, 0, PylonKeys.FLUID_INPUT_HATCH)
             .add("experience_input", 2, -1, 0, PylonKeys.FLUID_INPUT_HATCH);
+    }
+
+    private @Nullable MultiblockStructure structure;
 
     private final int xpAmount = ConfigSection.fromSettings(PylonKeys.LIQUID_XP_BOTTLE_1)
             .getOrThrow("experience-amount", ConfigAdapter.INTEGER);
@@ -178,6 +183,11 @@ public class FluidExperienceBottler extends RebarBlock implements
         Preconditions.checkState(inputHatch != null && xpHatch != null);
         inputHatch.setAllowedFluid(inputFluid);
         xpHatch.setAllowedFluid(PylonFluids.LIQUID_XP);
+        if (outputFluid != null) {
+            FluidOutputHatch outputHatch = getMultiblockComponent(FluidOutputHatch.class, "fluid_output");
+            Preconditions.checkState(outputHatch != null);
+            outputHatch.setFluidType(outputFluid); // without it the hatch accepts nothing and no bottle is ever made
+        }
     }
 
     @Override
@@ -213,11 +223,18 @@ public class FluidExperienceBottler extends RebarBlock implements
 
     @Override
     public @NotNull MultiblockStructure getStructure() {
-        MultiblockStructure structure = STRUCTURE;
-        if (outputFluid != null) {
-            structure = structure.add(0, -1, 1, Material.POLISHED_DEEPSLATE_WALL);
-            structure = structure.add("fluid_output", 0, -1, 2, PylonKeys.FLUID_OUTPUT_HATCH);
+        // also called by the parent constructor, before the settings of this class are read
+        if (structure != null) {
+            return structure;
         }
-        return structure;
+        MultiblockStructure built = baseStructure();
+        if (outputFluid != null) {
+            built.add(0, -1, 1, Material.POLISHED_DEEPSLATE_WALL)
+                    .add("fluid_output", 0, -1, 2, PylonKeys.FLUID_OUTPUT_HATCH);
+        }
+        if (inputFluid != null) {
+            structure = built;
+        }
+        return built;
     }
 }
