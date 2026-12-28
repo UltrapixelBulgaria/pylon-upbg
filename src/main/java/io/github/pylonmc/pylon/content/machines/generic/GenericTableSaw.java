@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon.content.machines.generic;
 
+import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.pylon.recipes.TableSawRecipe;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.EntityHolderRebarBlock;
@@ -16,6 +17,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
 public abstract class GenericTableSaw extends GenericMachine<TableSawRecipe> implements EntityHolderRebarBlock {
+
+    public final double speed = getSettingOrThrow("speed", ConfigAdapter.DOUBLE);
 
     protected final ItemStackBuilder sawStack = ItemStackBuilder.of(Material.IRON_BARS)
             .addCustomModelDataString(getKey() + ":saw");
@@ -44,7 +47,7 @@ public abstract class GenericTableSaw extends GenericMachine<TableSawRecipe> imp
 
     @Override
     protected int getRecipeTicks(@NonNull TableSawRecipe recipe) {
-        return recipe.timeTicks();
+        return Math.max(1, (int) Math.round(recipe.timeTicks() / speed));
     }
 
     @Override
