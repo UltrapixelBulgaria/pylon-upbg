@@ -253,8 +253,8 @@ public class PotionAltar extends RebarBlock
 
         ItemStack catalystItem = getCatalystPedestal().getItemDisplay().getItemStack();
         PotionCatalyst catalyst = RebarItem.fromStack(catalystItem, PotionCatalyst.class);
-        if (catalyst == null) {
-            // invalid catalyst
+        if (catalyst == null && !catalystItem.isEmpty()) {
+            // invalid catalyst; an empty pedestal is fine, two potions need none
             sendMessage("invalid-catalyst");
             return null;
         }
