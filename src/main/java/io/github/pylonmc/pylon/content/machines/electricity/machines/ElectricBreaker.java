@@ -86,6 +86,7 @@ public class ElectricBreaker extends GenericBreaker implements SimpleElectricReb
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         createSimpleElectricPort(ElectricNodeType.CONSUMER, getFacing().getOppositeFace(), 0.55);
+        setRequiredPower(powerUsage);
     }
 
     @SuppressWarnings("unused")
@@ -95,6 +96,11 @@ public class ElectricBreaker extends GenericBreaker implements SimpleElectricReb
 
     @Override
     public void tick() {
+        // Breakers placed before this fix saved a required power of 0, which always counts as powered
+        if (getRequiredPower() != powerUsage) {
+            setRequiredPower(powerUsage);
+            return;
+        }
         if (!isProcessing() || !isPowered()) return;
         progressProcess(tickInterval);
     }
