@@ -277,9 +277,6 @@ public class PotionAltar extends RebarBlock
             return null;
         }
 
-        // attempt to start recipe
-        lockPedestals();
-
         Map<PotionEffectType, PotionEffect> effects = new HashMap<>();
         if (contents1 != null) fuseEffects(effects, contents1.allEffects());
         if (contents2 != null) fuseEffects(effects, contents2.allEffects());
@@ -287,6 +284,7 @@ public class PotionAltar extends RebarBlock
             sendMessage("too-many-effects", RebarArgument.of("max_effect_types", maxEffectTypes));
             return null;
         }
+        lockPedestals(); // after the last check, or a refused ritual leaves them locked
         boolean catalystApplied = true;
         if (catalyst != null) {
             if (!catalyst.apply(effects)) {
