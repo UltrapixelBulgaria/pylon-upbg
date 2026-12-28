@@ -3,6 +3,7 @@ package io.github.pylonmc.pylon.content.talismans;
 import io.github.pylonmc.pylon.PylonConfig;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.item.RebarItem;
+import io.github.pylonmc.rebar.item.research.Research;
 import io.github.pylonmc.rebar.item.interfaces.InventoryEffectRebarItem;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
@@ -40,7 +41,7 @@ public abstract class Talisman extends RebarItem implements InventoryEffectRebar
         // e.g. if the player just removed a health talisman 3, is there another health talisman to fall back to?
         Talisman bestTalisman = null;
         for (ItemStack stack : player.getInventory()) {
-            if (fromStack(stack, Talisman.class) instanceof Talisman talisman) {
+            if (fromStack(stack, Talisman.class) instanceof Talisman talisman && Research.canPlayerUse(player, talisman, false)) {
                 if (talisman.getTalismanKey().equals(getTalismanKey()) && (bestTalisman == null || bestTalisman.getLevel() < talisman.getLevel())) {
                     bestTalisman = talisman;
                 }

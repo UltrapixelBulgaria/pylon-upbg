@@ -8,6 +8,7 @@ import io.github.pylonmc.rebar.entity.display.TextDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.LineBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.item.RebarItem;
+import io.github.pylonmc.rebar.item.research.Research;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.papermc.paper.event.player.PlayerInventorySlotChangeEvent;
 import org.bukkit.Bukkit;
@@ -267,6 +268,10 @@ public class TapeMeasure extends RebarItem {
             }
 
             TapeMeasure tapeMeasure = mainHand == null ? offHand : mainHand;
+            if (!Research.canPlayerUse(event.getPlayer(), tapeMeasure, false)) {
+                TapeMeasureService.cancel(event.getPlayer().getUniqueId());
+                return;
+            }
 
             if (event.getAction().isLeftClick()) {
                 if (TapeMeasureService.isMeasuring(event.getPlayer())) {
