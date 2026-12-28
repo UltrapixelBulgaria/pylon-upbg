@@ -17,6 +17,7 @@ import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ItemDisplay;
+import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventPriority;
@@ -294,10 +295,16 @@ public class PylonUtils {
             if (event.getPlayer().getGameMode() != GameMode.CREATIVE) {
                 // This is a hack. When I change the item from within a PlayerInteractEvent, a new event
                 // is fired for the new item stack. No idea why. Nor did the guy from the paper team.
+                // Only the new item has to wait. The used one is taken now, so that the hand is up to date for the next click.
+                item.subtract();
+                Player player = event.getPlayer();
                 ItemStack finalNewItemStack = newItemStack;
                 Bukkit.getScheduler().runTask(Pylon.getInstance(), () -> {
-                    item.subtract();
-                    event.getPlayer().give(finalNewItemStack);
+                    if (player.isOnline()) {
+                        player.give(finalNewItemStack);
+                    } else {
+                        player.getWorld().dropItemNaturally(player.getLocation(), finalNewItemStack);
+                    }
                 });
             }
             return true;
