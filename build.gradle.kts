@@ -33,7 +33,7 @@ val minecraftVersion = providers.gradleProperty("minecraft.version").get()
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:$minecraftVersion.build.+")
-    compileOnly(files("../rebar-upbg/rebar/build/libs/rebar-0.48.0-26.4.1-upbg.5.jar"))
+    compileOnly(files("../rebar-upbg/rebar/build/libs/rebar-0.48.1-26.4.1-upbg.6.jar"))
     compileOnly("io.github.pylonmc:rebar:$rebarVersion")
     // our Rebar for 26.4.1 and its InvUI, until there is an official one
     compileOnly("xyz.xenondevs.invui:invui:2.6.0")

@@ -247,7 +247,7 @@ public class CargoExtractor extends CargoInteractor implements
     @Override
     public void tick() {
         // If the target's chunk is unloaded, targetGroups still holds its old inventory, so wait for the real one
-        if (targetLogisticGroup == null || !isFormedAndFullyLoaded()) {
+        if (targetLogisticGroup == null || (isWhitelist && itemsToFilter.isEmpty()) || !isFormedAndFullyLoaded()) {
             return;
         }
 
@@ -270,18 +270,12 @@ public class CargoExtractor extends CargoInteractor implements
                 continue;
             }
 
-            ItemStack singleton = null;
             if (isWhitelist) {
-                if (itemsToFilter.isEmpty()) {
-                    continue;
-                }
-                singleton = slotStack.asOne();
-                if (!itemsToFilter.contains(singleton)) {
+                if (!itemsToFilter.contains(slotStack.asOne())) {
                     continue;
                 }
             } else if (!itemsToFilter.isEmpty()) {
-                singleton = slotStack.asOne();
-                if (itemsToFilter.contains(singleton)) {
+                if (itemsToFilter.contains(slotStack.asOne())) {
                     continue;
                 }
             }
@@ -295,7 +289,7 @@ public class CargoExtractor extends CargoInteractor implements
             }
 
             if (output == null) {
-                RebarUtils.unsafeSet(outputInventory, 0, (singleton == null ? slotStack : singleton).asQuantity(toTransfer));
+                RebarUtils.unsafeSet(outputInventory, 0, slotStack.asQuantity(toTransfer));
                 output = outputInventory.getUnsafeItem(0);
             } else {
                 RebarUtils.unsafeAdd(outputInventory, 0, toTransfer);
@@ -307,6 +301,7 @@ public class CargoExtractor extends CargoInteractor implements
                 break;
             }
         }
+        group.notifySlotsIfChanged();
     }
 
     @Override
